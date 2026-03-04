@@ -1,0 +1,16 @@
+version: "3.9"
+
+services:
+  privlink:
+    build: .
+    container_name: privlink
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env
+    volumes:
+      - privlink_data:/data
+    restart: unless-stopped
+
+volumes:
+  privlink_data:
